@@ -88,32 +88,34 @@ camper init
 
 ### `camper dev`
 
-Starts the development server with hot reloading. Watches `src/` and `public/` directories for changes.
+Builds the site, serves it, and rebuilds whenever a file in `src/` or `static/` changes. Open pages refresh themselves after each rebuild.
 
 ```bash
 camper dev
 ```
 
 **Features:**
-- Hot module reloading
-- Auto-rebuild on file changes
-- Live browser refresh
-- Development-optimized builds (faster, unminified)
-- Detailed error messages
+- Rebuilds on every change in `src/` and `static/`
+- **Live reload:** open pages reload after each rebuild. When only CSS changed (for example, Tailwind's watcher rewrote `static/style.css`), stylesheets are swapped in place without losing your scroll position
+- **Errors in the page:** if a build fails, the error appears in a banner at the bottom of the page, naming the file (for example `src/pages/about/index.njk: [Line 4, Column 3] unexpected token`). It disappears after the next successful build
+- Fast development builds: no minifying, image compression or cache busting
 
 **Default server:**
-- URL: `http://localhost:4173` (configurable via `port` in config)
-- Configurable port via config file
+- URL: `http://localhost:4173` (set `port` in `campsite.config.js` to change it)
+- Live reload is only added by `camper dev`. `camper serve`, `camper preview` and your production build never include it
 
 **Example output:**
 ```
-🏕️ Starting Campsite dev server...
-🔥 Watching for changes in src/ and public/
-✅ Dev server running at http://localhost:4173
-🌲 Happy camping!
+Built 6 page(s) → public
+Serving at http://localhost:4173
+Live reload is on: open pages refresh after each change.
+↻ change: src/pages/about/index.njk
+Built 6 page(s) → public
 ```
 
 ---
+
+<a id="build"></a>
 
 ### `camper build`
 
@@ -285,7 +287,7 @@ camper list
 
 📝 Pages (23):
   - src/pages/index.njk
-  - src/pages/about.njk
+  - src/pages/about/index.njk
   - src/pages/docs/index.md
   ...
 

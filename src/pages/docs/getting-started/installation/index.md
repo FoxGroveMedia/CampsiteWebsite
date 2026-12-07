@@ -25,6 +25,8 @@ npm run dev
 
 This uses `create-campsitejs` to scaffold a new project with `campsite.config.js`, folders and starter files, then installs dependencies. Your site is running at http://localhost:4173.
 
+<a id="without-prompts-ci-scripts-and-ai-agents"></a>
+
 ### Without prompts (CI, scripts and AI agents)
 
 Pass `--yes` to accept the defaults, plus any flags you want to change. With `npm create`, put flags after `--`:
@@ -98,7 +100,7 @@ Your project will have scripts in `package.json`:
 }
 ```
 
-- `camper dev` — start dev server (http://localhost:4173)
+- `camper dev` — start the dev server at http://localhost:4173, with live reload
 - `camper build` — production build to `public/` (or your `outDir`)
 - `camper preview` — build + serve production version
 

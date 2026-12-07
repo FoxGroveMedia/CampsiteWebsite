@@ -42,7 +42,7 @@ Commands are organized into logical groups for easy discovery:
 - `camper init` - Initialize Campsite in current directory
 
 #### Development
-- `camper dev` - Start development server with hot reloading
+- `camper dev` - Start the development server with live reload
 - `camper build` - Production build
 - `camper serve` - Serve built site from public/ (or configured `outDir`)
 - `camper preview` - Build + serve for production testing
@@ -55,8 +55,8 @@ Commands are organized into logical groups for easy discovery:
 - `camper upgrade` - Update basecampjs to latest
 
 #### Content Creation (Make Commands)
-- `camper make:page` - Create pages
-- `camper make:post` - Create blog posts
+- `camper make:page` - Create pages (`about` → `src/pages/about/index.njk`, served at `/about/`; add `--flat` for `about.njk`)
+- `camper make:post` - Create blog posts in `src/pages/blog/<name>/`
 - `camper make:layout` - Create layouts
 - `camper make:component` - Create components
 - `camper make:partial` - Create partials

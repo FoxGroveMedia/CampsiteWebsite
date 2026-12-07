@@ -309,6 +309,31 @@ Collection names are derived from filenames (without extension):
 
 **Note:** Filenames with hyphens require bracket notation.
 
+### Short names
+
+Every collection is also available as a top-level variable, so `team.json` can be used as `team` as well as `collections.team`.
+
+### `site.json` extends `site`
+
+A `site.json` collection adds its keys to the built-in `site` variable, so you can write `{{ site.phone }}` or `{{ site.social.twitter }}`. `site.config` is always your `campsite.config.js`, and `site.name` comes from `site.json` when it sets one (otherwise from `siteName`). The build warns if the two names differ.
+
+<a id="reserved-names"></a>
+
+### Reserved names
+
+These names are built into every template, so a collection with one of them is **only** available through `collections.<name>`:
+
+| Reserved name | Built-in meaning |
+| --- | --- |
+| `page` | The current page's front matter, plus `page.path` |
+| `frontmatter` | Alias of `page` |
+| `collections` | All collections |
+| `content` | The rendered page, inside a layout |
+| `title` | The page title, inside a layout |
+| `isActive` | Navigation helper |
+
+For example, `page.json` is available as `collections.page`, and `{{ page.title }}` is still the current page's title. The build prints a warning naming the file, so you can rename it.
+
 ---
 
 ## Best Practices

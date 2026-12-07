@@ -28,9 +28,9 @@ The agent gets a working project in one command, with no prompts to get stuck on
 | --- | --- |
 | **One-command setup** | `create-campsitejs --yes` never prompts. Prompts are also skipped automatically in CI and non-interactive shells, so an agent can't hang waiting for input. |
 | **Self-describing projects** | Every project includes `AGENTS.md` with its commands, folders and rules, tailored to its package manager. |
-| **Clear feedback** | `camper build` and `camper check` exit `1` on problems, with a plain message and no stack trace. Warnings are printed but don't fail the build. |
+| **Clear feedback** | `camper build` and `camper check` exit `1` on problems, with a plain message and no stack trace. Template errors name the file and line (`src/pages/about/index.njk: [Line 4, Column 3] …`). Warnings are printed but don't fail the build. |
 | **Safe by default** | The build refuses configs that would delete source files (for example, `outDir` set to the same folder as `staticDir`). |
-| **Simple conventions** | Source in `src/`, static assets in `static/`, generated output in `public/`. Data lives in JSON files the templates read automatically. |
+| **Simple conventions** | Source in `src/`, static assets in `static/`, generated output in `public/`. `make:page about` creates `src/pages/about/index.njk` and prints its URL (`/about/`). Data lives in JSON files the templates read automatically, and a collection can't accidentally replace a built-in variable. |
 | **LLM-ready docs** | [llms.txt](/llms.txt) and [llms-full.txt](/llms-full.txt) give models the whole documentation in one fetch. Every docs page also has a Markdown version. |
 
 ## AGENTS.md

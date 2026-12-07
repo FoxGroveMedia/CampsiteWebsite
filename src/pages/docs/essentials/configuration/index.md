@@ -288,7 +288,9 @@ compressionSettings: {
   formats: ['.webp', '.avif'],
   inputFormats: ['.jpg', '.jpeg', '.png'],
   preserveOriginal: true,
-  pictureElements: true
+  pictureElements: true,
+  widths: [640, 1280, 1920],
+  sizes: '100vw'
 }
 ```
 
@@ -352,6 +354,29 @@ Wrap local `<img>` tags in `<picture>` elements with `<source>` entries for the 
 
 ```javascript
 pictureElements: false  // Leave <img> tags untouched
+```
+
+#### `widths`
+
+**Type:** `number[]`  
+**Default:** `[640, 1280, 1920]`
+
+Extra widths, in pixels, to generate for each photo in addition to its full size. `hero.jpg` becomes `hero-640w.avif`, `hero-1280w.avif` and so on, listed in the `<picture>` element's `srcset`. Only widths smaller than the original are created. See [Responsive sizes](/docs/assets/photo-compression#responsive-sizes).
+
+```javascript
+widths: [480, 960, 1440]  // Custom sizes
+widths: []                // Formats only, no resizing
+```
+
+#### `sizes`
+
+**Type:** `string`  
+**Default:** `'100vw'`
+
+The `sizes` attribute used for images that don't set their own. Set `sizes` on an individual `<img>` to override it.
+
+```javascript
+sizes: '(min-width: 1024px) 50vw, 100vw'
 ```
 
 ---

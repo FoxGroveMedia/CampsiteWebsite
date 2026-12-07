@@ -47,71 +47,51 @@ File extensions are determined by:
 
 ## `camper make:page`
 
-Creates page files in `src/pages/`.
+Creates a page in `src/pages/`. Pages get their own folder by default, so they're served at clean URLs like `/about/`.
 
 ### Basic Usage
 
 ```bash
-# Single page
-camper make:page about
-
-# Multiple pages
-camper make:page home, about, contact
-
-# With custom extension
-camper make:page blog.md
+camper make:page about                  # one page
+camper make:page home, about, contact   # several pages
+camper make:page services/soil-testing  # nested page
+camper make:page blog.md                # Markdown page
+camper make:page contact --flat         # one file, no folder
 ```
 
-### Examples
+| You run | File created | URL |
+| --- | --- | --- |
+| `camper make:page about` | `src/pages/about/index.njk` | `/about/` |
+| `camper make:page services/soil` | `src/pages/services/soil/index.njk` | `/services/soil/` |
+| `camper make:page about --flat` | `src/pages/about.njk` | `/about.html` |
+| `camper make:page index` | `src/pages/index.njk` | `/` |
+| `camper make:page blog/index` | `src/pages/blog/index.njk` | `/blog/` |
 
-**Creating with default engine (Nunjucks):**
-```bash
-camper make:page about
-# Creates: src/pages/about.njk
-```
-
-**Batch creation:**
-```bash
-camper make:page services, portfolio, testimonials
-# Creates:
-#   src/pages/services.njk
-#   src/pages/portfolio.njk
-#   src/pages/testimonials.njk
-```
-
-**Markdown page:**
-```bash
-camper make:page blog.md
-# Creates: src/pages/blog.md
-```
+The extension comes from your `templateEngine` (`.njk` for Nunjucks) unless you type one, like `about.md` or `about.liquid`. Names are turned into URL-friendly slugs, and the title is taken from the last part of the name: `services/soil-testing` gets `title: Soil testing`.
 
 ### Generated Content
 
-**For HTML/Template files (.njk, .liquid, .mustache):**
+**For template files (.njk, .liquid, .mustache):**
 ```njk
 ---
+layout: base.njk
 title: About
-description: About page description
 ---
-{% extends "base.njk" %}
 
-{% block content %}
-  <h1>About</h1>
-  <p>Welcome to the About page.</p>
-{% endblock %}
+<h1>About</h1>
+<p>Your new page content goes here.</p>
 ```
 
 **For Markdown files (.md):**
 ```md
 ---
-title: Blog
-description: Blog page description
 layout: base.njk
+title: Blog
 ---
 
 # Blog
 
-Welcome to the blog page.
+Your new page content goes here.
 ```
 
 ---
@@ -120,7 +100,7 @@ Welcome to the blog page.
 
 ## `camper make:post`
 
-Creates blog posts in `src/pages/blog/` with date and author metadata.
+Creates a blog post in its own folder under `src/pages/blog/`, with date and author front matter. Like `make:page`, it accepts `--flat`, nested names and a custom extension.
 
 ### Basic Usage
 
@@ -136,29 +116,32 @@ camper make:post hello-world, getting-started, tips-and-tricks
 
 ```bash
 camper make:post introducing-campsitejs
+# Creates: src/pages/blog/introducing-campsitejs/index.njk
+# URL:     /blog/introducing-campsitejs/
+
+camper make:post introducing-campsitejs --flat
 # Creates: src/pages/blog/introducing-campsitejs.njk
+# URL:     /blog/introducing-campsitejs.html
 ```
 
 ### Generated Content
 
 ```njk
 ---
-title: Introducing CampsiteJS
-description: Post description
+layout: base.njk
+title: Introducing campsitejs
 date: 2026-01-15
 author: Your Name
-layout: post.njk
 ---
 
-# Introducing CampsiteJS
-
-Your post content goes here.
+<h1>Introducing campsitejs</h1>
+<p>Your blog post content goes here.</p>
 ```
 
 **Note:** Posts automatically include:
-- Current date in `YYYY-MM-DD` format
-- Default author field (can be customized)
-- Suggested `post.njk` layout
+- Today's date in `YYYY-MM-DD` format
+- An `author` field to fill in
+- `layout: base.njk`. To give posts their own look, create a `post.njk` layout that nests inside `base.njk` (see [Nested layouts](/docs/essentials/template-engines#nested-layouts)) and change the layout line.
 
 ---
 
@@ -326,17 +309,17 @@ camper make:collection team
 
 ## Advanced Usage
 
-### Nested Directories
+### Nested Pages
 
-Create files in subdirectories by including the path:
+Pages and posts can be nested by including the path:
 
 ```bash
-# Nested pages
 camper make:page blog/2024/hello-world
-
-# Nested components
-camper make:component ui/cards/product-card
+# Creates: src/pages/blog/2024/hello-world/index.njk
+# URL:     /blog/2024/hello-world/
 ```
+
+Layouts, components, partials and collections are always created at the top of their folder (`src/components/product-card.njk`), using the last part of the name.
 
 ### Mixed Extensions in Batch
 
@@ -348,22 +331,29 @@ camper make:page about.njk, blog.md, services.liquid
 
 ### Output Examples
 
+Each new page or post is printed with the URL it will be served at:
+
 **Success:**
 ```
-🏕️ Creating pages...
-✅ Created src/pages/home.njk
-✅ Created src/pages/about.njk
-✅ Created src/pages/contact.njk
-🌲 Created 3 pages. Happy camping!
+🏕️  Creating 3 page(s)...
+
+  ✅ src/pages/home/index.njk → /home/
+  ✅ src/pages/about/index.njk → /about/
+  ✅ src/pages/contact/index.njk → /contact/
+
+✅ Created 3 page(s)
 ```
 
 **With skips:**
 ```
-🏕️ Creating pages...
-✅ Created src/pages/home.njk
-⚠️  Skipped src/pages/about.njk (already exists)
-✅ Created src/pages/contact.njk
-🌲 Created 2 pages (1 skipped). Happy camping!
+🏕️  Creating 3 page(s)...
+
+  ✅ src/pages/home/index.njk → /home/
+  ⚠️  Skipped src/pages/about/index.njk (already exists)
+  ✅ src/pages/contact/index.njk → /contact/
+
+✅ Created 2 page(s)
+⚠️  Skipped 1 existing file(s)
 ```
 
 ---
@@ -383,12 +373,13 @@ camper make:page about.njk, blog.md, services.liquid
 ```
 src/
 ├── pages/
-│   ├── index.njk
-│   ├── about.njk
+│   ├── index.njk          → /
+│   ├── about/
+│   │   └── index.njk      → /about/
 │   └── blog/
-│       ├── index.njk
-│       └── posts/
-│           └── hello-world.njk
+│       ├── index.njk      → /blog/
+│       └── hello-world/
+│           └── index.njk  → /blog/hello-world/
 ├── layouts/
 │   ├── base.njk
 │   ├── post.njk

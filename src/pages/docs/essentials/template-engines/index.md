@@ -65,6 +65,22 @@ Markdown is supported out of the box for content.
 
 **Tip:** Many documentation and blog sites use `templateEngine: 'nunjucks'` + Markdown content via frontmatter.
 
+## Template variables
+
+These are available in every page and layout, in every engine:
+
+| Variable | What it holds |
+| --- | --- |
+| `page` | The current page's front matter (`page.title`, `page.description`, …) plus `page.path`, its URL |
+| `site` | `site.name` and `site.config` from `campsite.config.js`, plus any keys in `src/collections/site.json` |
+| `collections` | Every JSON file in `src/collections/` (and `src/data/`): `collections.team` |
+| `content` | Inside a layout: the rendered page. Output it with `{{ content | safe }}` |
+| `isActive` | `{{ item.url | isActive(page.path) }}` is true for the current page, for navigation menus |
+
+Each collection is also available by its own name (`team`), unless the name is reserved. See [Reserved names](/docs/essentials/collections#reserved-names).
+
+`frontmatter` is an older name for `page` and holds exactly the same object, so `{{ frontmatter.title }}` and `{{ page.title }}` print the same value. Use `page` in new templates.
+
 ## Layouts
 
 A page chooses a layout with `layout:` in its front matter. Inside the layout, `content` is the rendered page:
@@ -85,6 +101,8 @@ layout: base.njk
 <body>{{ content | safe }}</body>
 </html>
 ```
+
+<a id="nested-layouts"></a>
 
 ### Nested layouts
 
