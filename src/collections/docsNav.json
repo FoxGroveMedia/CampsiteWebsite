@@ -4,6 +4,7 @@
     "links": [
       { "href": "/docs", "label": "Overview" },
       { "href": "/docs/getting-started/installation", "label": "Installation" },
+      { "href": "/docs/getting-started/upgrading", "label": "Upgrading to 0.1.0" },
       { "href": "/docs/ai-agents", "label": "Using AI Agents" },
       { "href": "/docs/getting-started/deploying", "label": "Deploying" }
     ]
@@ -12,6 +13,7 @@
     "title": "Essentials",
     "links": [
       { "href": "/docs/assets", "label": "Working with Assets" },
+      { "href": "/docs/assets/stylesheets", "label": "Stylesheets & Tailwind" },
       { "href": "/docs/essentials/collections", "label": "Collections" },
       { "href": "/docs/essentials/components", "label": "Components" },
       { "href": "/docs/essentials/configuration", "label": "Configuration" },

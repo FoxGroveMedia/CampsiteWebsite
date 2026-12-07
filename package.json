@@ -4,11 +4,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "build:css": "tailwindcss -i ./src/styles/tailwind.css -o ./static/style.css --minify",
-    "dev:css": "tailwindcss -i ./src/styles/tailwind.css -o ./static/style.css --watch",
-    "dev:site": "camper dev",
-    "dev": "npm-run-all -p dev:css dev:site",
-    "prebuild": "npm run build:css",
+    "dev": "camper dev",
     "build": "camper build",
     "postbuild": "node scripts/build-llms.mjs",
     "serve": "camper serve"
@@ -22,8 +18,5 @@
     "markdown-it": "^14.1.0",
     "nunjucks": "^3.2.4",
     "tailwindcss": "^4.1.18"
-  },
-  "devDependencies": {
-    "npm-run-all": "^4.1.5"
   }
 }

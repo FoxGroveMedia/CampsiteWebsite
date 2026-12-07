@@ -9,10 +9,8 @@ The marketing and documentation website for **CampsiteJS**, a static site genera
 ## Commands
 
 ```bash
-npm run dev          # Run CSS watcher + dev server in parallel
-npm run dev:css      # Tailwind CSS watcher only
-npm run dev:site     # CampsiteJS dev server only
-npm run build        # Tailwind → static/style.css, camper build → public/, then LLM docs
+npm run dev          # Dev server with live reload (camper also compiles Tailwind)
+npm run build        # camper build → public/ (Tailwind included), then LLM docs
 npm run serve        # Serve the built site from public/
 ```
 
@@ -20,11 +18,11 @@ Folders follow the CampsiteJS convention:
 
 | Folder | Holds |
 |---|---|
-| `src/` | Pages, layouts, partials, collections |
-| `static/` | Static assets copied as-is to the site root: `_headers` (Cloudflare security headers), `logos/`, and `style.css` (compiled by Tailwind; generated, git-ignored) |
+| `src/` | Pages, layouts, partials, collections, and `styles/style.css` (Tailwind, compiled by camper to `/style.css`) |
+| `static/` | Static assets copied as-is to the site root: `_headers` (Cloudflare security headers) and `logos/` |
 | `public/` | Build output. Generated and git-ignored; never edit. Deploy this folder. |
 
-`npm run build` runs `prebuild` (Tailwind) → `build` (`camper build`) → `postbuild` (`scripts/build-llms.mjs`, which writes `public/llms.txt`, `public/llms-full.txt` and a Markdown copy of every docs page).
+`npm run build` runs `camper build` (pages, Tailwind, minifying, cache busting) → `postbuild` (`scripts/build-llms.mjs`, which writes `public/llms.txt`, `public/llms-full.txt` and a Markdown copy of every docs page). There is no separate CSS step.
 
 ## Architecture
 
@@ -40,7 +38,7 @@ Central config for CampsiteJS. Controls template engines (`nunjucks`, `liquid`),
 | `src/layouts/` | Page layouts. `base.njk` is the root shell; `docs.njk` extends it and adds the two-panel docs layout with sidebar. |
 | `src/partials/` | Reusable Nunjucks includes and macros. `docs-sidebar.njk` exports the `docsSidebar` macro used by `docs.njk`. |
 | `src/collections/` | JSON data files auto-exposed as `collections.{filename}` in templates. `site.json` → `site.*` globals; `navbar.json` → nav items. |
-| `src/styles/tailwind.css` | Tailwind v4 entry point. Defines the custom `campfire-*` color palette and `grove-*` semantic colors, font variables, and base layer styles for article prose. |
+| `src/styles/style.css` | Tailwind v4 entry point, built to `/style.css`. Defines the custom `campfire-*` color palette and `grove-*` semantic colors, font variables, and base layer styles for article prose. |
 
 ### `variants/`
 

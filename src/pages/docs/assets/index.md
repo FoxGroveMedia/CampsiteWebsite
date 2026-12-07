@@ -45,7 +45,9 @@ export default {
 
 ## Adding CSS
 
-The simplest and most reliable way to add CSS is to place it in your `static/` folder and link it in your layout file.
+Put stylesheets in `src/styles/`. Each `.css` file there is built to the site root on every build (`src/styles/style.css` → `/style.css`), and files that import Tailwind are compiled automatically. See [Stylesheets & Tailwind](/docs/assets/stylesheets).
+
+Plain CSS that needs no processing can also live in your `static/` folder, which is copied as-is. Either way, link it in your layout file.
 
 **In `src/layouts/base.njk`:**
 
@@ -123,8 +125,8 @@ Add these in the `<head>` or before the closing `</body>` tag of your main layou
 If you want to use a proper build process (recommended for larger projects), you can:
 
 1. Install packages with npm
-2. Use a tool like Vite, esbuild, or Tailwind CLI
-3. Output the final CSS/JS files into your `static/` folder
+2. For Tailwind, install `tailwindcss` and `@tailwindcss/cli` and import it in `src/styles/style.css`; CampsiteJS compiles it on every build
+3. For other tools (Vite, esbuild…), output the final CSS/JS files into your `static/` folder, and set `styles: false` if they also produce your stylesheets
 
 CampsiteJS will pick them up automatically on the next build.
 

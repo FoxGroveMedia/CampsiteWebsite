@@ -12,22 +12,25 @@ description: Complete reference for all CampsiteJS configuration options in camp
 The `campsite.config.js` file lives at the root of your project and exports a configuration object:
 
 ```javascript
+/** @type {import('basecampjs').Config} */
 export default {
   siteName: "My Campsite",
   siteUrl: "https://example.com", // your real domain
-  srcDir: "src",       // pages, layouts, partials, collections
+  srcDir: "src",       // pages, layouts, partials, collections, styles
   staticDir: "static", // static assets, copied as-is
   outDir: "public",    // build output (generated; deploy this folder)
   // ... more options
 };
 ```
 
+The `@type` comment on the first line is optional. It gives editors (and AI agents) autocomplete, inline documentation and type checking for every option, with no import or build step. If you prefer, `import { defineConfig } from "basecampjs"` and `export default defineConfig({ … })` does the same.
+
 ### Folder convention
 
 | Folder | Holds | Edit it? |
 | --- | --- | --- |
-| `src/` | Pages, layouts, partials, collections | Yes |
-| `static/` | Static assets copied as-is to the site root (images, fonts, scripts, compiled CSS) | Yes |
+| `src/` | Pages, layouts, partials, collections, and stylesheets in `src/styles/` | Yes |
+| `static/` | Static assets copied as-is to the site root (images, fonts, scripts, plain CSS) | Yes |
 | `public/` | The generated site | No: it's emptied and rebuilt on every build. Deploy this folder. |
 
 These three folders must not overlap. If `outDir` is the same as `staticDir`, is the project root, or contains `srcDir`, the build stops with an error instead of deleting your files.
@@ -116,11 +119,25 @@ Static assets (CSS, images, fonts, scripts, downloads) that are copied as-is int
 staticDir: "static"
 ```
 
-If you compile CSS (for example with Tailwind), write the compiled file into `static/` (such as `static/style.css`) and let the build copy it into `public/`.
+Stylesheets that need building, like Tailwind, belong in `src/styles/` instead; see [`styles`](#styles).
 
 > **Legacy projects:** if an older project sets `outDir: "static"` without a `staticDir`, CampsiteJS reads static assets from `public/` instead.
 
 ---
+
+<a id="styles"></a>
+
+### `styles`
+
+**Type:** `object | false`  
+**Default:** every `.css` file directly in `src/styles/`
+
+Which stylesheets to build. By default, `src/styles/style.css` is built to `/style.css`, and so on for every `.css` file in `src/styles/` (files starting with `_` are partials). Files that import Tailwind are compiled with your project's Tailwind CLI; other files are copied. See [Stylesheets & Tailwind](/docs/assets/stylesheets).
+
+```javascript
+styles: { "style.css": "src/styles/tailwind.css" }  // output → input
+styles: false                                        // don't build stylesheets
+```
 
 ### `templateEngine`
 

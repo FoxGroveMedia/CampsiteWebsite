@@ -59,7 +59,7 @@ Invalid flags and non-empty folders exit with code `1` and a clear message, inst
 
 ```
 my-site/
-  src/              pages, layouts, partials, collections
+  src/              pages, layouts, partials, collections, styles
   static/           static assets, copied as-is to the site root
   public/           build output (generated; deploy this folder)
   campsite.config.js

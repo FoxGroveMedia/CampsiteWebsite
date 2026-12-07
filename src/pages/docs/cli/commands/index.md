@@ -96,7 +96,7 @@ camper dev
 
 **Features:**
 - Rebuilds on every change in `src/` and `static/`
-- **Live reload:** open pages reload after each rebuild. When only CSS changed (for example, Tailwind's watcher rewrote `static/style.css`), stylesheets are swapped in place without losing your scroll position
+- **Live reload:** open pages reload after each rebuild. When only CSS changed (for example, you edited `src/styles/style.css`), stylesheets are swapped in place without losing your scroll position
 - **Errors in the page:** if a build fails, the error appears in a banner at the bottom of the page, naming the file (for example `src/pages/about/index.njk: [Line 4, Column 3] unexpected token`). It disappears after the next successful build
 - Fast development builds: no minifying, image compression or cache busting
 

@@ -4,5 +4,3 @@ npm-debug.log*
 .env
 # Build output (camper build)
 public
-# Compiled by Tailwind (npm run build:css)
-static/style.css
