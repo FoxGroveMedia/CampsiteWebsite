@@ -1,0 +1,33 @@
+[
+  {
+    "title": "Getting Started",
+    "links": [
+      { "href": "/docs", "label": "Overview" },
+      { "href": "/docs/getting-started/installation", "label": "Installation" },
+      { "href": "/docs/ai-agents", "label": "Using AI Agents" },
+      { "href": "/docs/getting-started/deploying", "label": "Deploying" }
+    ]
+  },
+  {
+    "title": "Essentials",
+    "links": [
+      { "href": "/docs/assets", "label": "Working with Assets" },
+      { "href": "/docs/essentials/collections", "label": "Collections" },
+      { "href": "/docs/essentials/components", "label": "Components" },
+      { "href": "/docs/essentials/configuration", "label": "Configuration" },
+      { "href": "/docs/essentials/extending", "label": "Extending" },
+      { "href": "/docs/essentials/file-exclusion", "label": "File Exclusion" },
+      { "href": "/docs/essentials/partials", "label": "Partials" },
+      { "href": "/docs/assets/photo-compression", "label": "Photo Compression" },
+      { "href": "/docs/essentials/template-engines", "label": "Template Engines" }
+    ]
+  },
+  {
+    "title": "CLI Reference",
+    "links": [
+      { "href": "/docs/cli", "label": "Overview" },
+      { "href": "/docs/cli/commands", "label": "All Commands" },
+      { "href": "/docs/cli/make-commands", "label": "Make Commands" }
+    ]
+  }
+]

@@ -65,6 +65,58 @@ Markdown is supported out of the box for content.
 
 **Tip:** Many documentation and blog sites use `templateEngine: 'nunjucks'` + Markdown content via frontmatter.
 
+## Layouts
+
+A page chooses a layout with `layout:` in its front matter. Inside the layout, `content` is the rendered page:
+
+```njk
+---
+title: About us
+layout: base.njk
+---
+<h1>{{ page.title }}</h1>
+```
+
+```njk
+{# src/layouts/base.njk #}
+<!doctype html>
+<html lang="en">
+<head><title>{{ page.title }} | {{ site.name }}</title></head>
+<body>{{ content | safe }}</body>
+</html>
+```
+
+### Nested layouts
+
+A layout can wrap itself in another layout by setting `layout:` in its **own** front matter. This works with Nunjucks, Liquid and Mustache layouts:
+
+```njk
+---
+layout: base.njk
+section: Blog
+---
+{# src/layouts/post.njk #}
+<article class="post">
+  <p class="eyebrow">{{ page.section }}</p>
+  {{ content | safe }}
+</article>
+```
+
+A page using `layout: post.njk` is rendered inside `post.njk`, and that result is rendered inside `base.njk`. Other front matter in a layout (like `section` above) acts as a default for `page.*`; the page's own front matter wins. Layouts can nest up to 10 levels deep, and a loop (`a.njk` → `b.njk` → `a.njk`) stops the build with a clear error.
+
+Nunjucks layouts can also use template inheritance with blocks:
+
+```njk
+{# src/layouts/docs.njk #}
+{% extends "base.njk" %}
+{% block content %}
+  <nav>…</nav>
+  {{ content | safe }}
+{% endblock %}
+```
+
+For this to work, `base.njk` wraps its `{{ content | safe }}` in `{% block content %}…{% endblock %}`.
+
 ## Which Should You Choose?
 
 - **Just starting?** → Start with **Nunjucks**.

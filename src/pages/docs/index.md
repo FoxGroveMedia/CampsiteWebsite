@@ -10,6 +10,7 @@ description: An overview of CampsiteJS, a static site generator, including its f
 - **Fast Build Times**: Optimized for speed, CampsiteJS ensures quick builds and efficient site generation.
 - **Developer-Friendly**: With a focus on simplicity and ease of use, CampsiteJS offers a cozy developer experience.
 - **Extensible**: Easily extend CampsiteJS with engine hooks to tailor it to your needs.
+- **AI-Agent Friendly**: Every project ships an `AGENTS.md`, setup works without prompts, and commands exit non-zero with clear messages. See [Using AI Agents](/docs/ai-agents).
 
 ### Installation
 To install CampsiteJS read our installation guide:

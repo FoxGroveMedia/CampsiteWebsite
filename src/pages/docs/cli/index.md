@@ -49,7 +49,8 @@ Commands are organized into logical groups for easy discovery:
 
 #### Utilities
 - `camper clean` - Remove public/ (or `outDir`) folder
-- `camper check` - Validate project structure
+- `camper check` - Validate config and project structure (exits `1` on problems)
+- `camper agents` - Add `AGENTS.md` for AI coding agents (`--force` regenerates it)
 - `camper list` - List all content with counts
 - `camper upgrade` - Update basecampjs to latest
 
@@ -62,7 +63,7 @@ Commands are organized into logical groups for easy discovery:
 - `camper make:collection` - Create data collections
 
 #### Template Commands
-- `camper add:template [name]` - Install a starter template (single-page, basic-site, blog, docs) into existing project. Use `--force` to overwrite.
+- `camper add:template [name]` - Install a starter template (single-page, basic-site, blog, docs) into existing project. Use `--force` to overwrite. In non-interactive shells, pass the template name; conflicting files are kept unless you add `--force`.
 
 <a id="quick-examples"></a>
 

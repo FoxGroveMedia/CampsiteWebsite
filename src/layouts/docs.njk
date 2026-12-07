@@ -21,29 +21,10 @@
         </div>
 
         <div class="relative flex grow flex-col gap-y-5 overflow-y-auto bg-[#0E0B16]/95 py-8 px-6 ring-1 ring-white/10">
-          {{ docsSidebar(page.path,'Getting Started',[
-          { href: "/docs", label: "Overview" },
-          { href: "/docs/getting-started/installation", label: "Installation" },
-          { href: "/docs/getting-started/deploying", label: "Deploying" }
-          ]) }}
-
-          {{ docsSidebar(page.path,'Essentials',[
-          { href: "/docs/assets", label: "Working with Assets" },
-          { href: "/docs/essentials/collections", label: "Collections" },
-          { href: "/docs/essentials/components", label: "Components" },
-          { href: "/docs/essentials/configuration", label: "Configuration" },
-          { href: "/docs/essentials/extending", label: "Extending" },
-          { href: "/docs/essentials/file-exclusion", label: "File Exclusion" },
-          { href: "/docs/essentials/partials", label: "Partials" },
-          { href: "/docs/assets/photo-compression", label: "Photo Compression" },
-          { href: "/docs/essentials/template-engines", label: "Template Engines" }
-          ]) }}
-
-          {{ docsSidebar(page.path,'CLI Reference',[
-          { href: "/docs/cli", label: "Overview" },
-          { href: "/docs/cli/commands", label: "All Commands" },
-          { href: "/docs/cli/make-commands", label: "Make Commands" }
-          ]) }}
+          {# Sidebar links live in src/collections/docsNav.json #}
+          {% for group in collections.docsNav %}
+          {{ docsSidebar(page.path, group.title, group.links) }}
+          {% endfor %}
         </div>
       </el-dialog-panel>
     </div>
@@ -56,29 +37,9 @@
   <!-- Static sidebar for desktop (sticky + height-constrained so it never extends under the footer) -->
   <div class="hidden lg:sticky lg:top-16 lg:w-72 lg:shrink-0 lg:self-start lg:max-h-[calc(100vh-4rem)] lg:overflow-y-auto bg-[#05030A]/60 border-r border-white/5 lg:flex lg:flex-col">
     <div class="flex grow flex-col gap-y-5 pt-8 px-6 pb-10">
-      {{ docsSidebar(page.path,'Getting Started',[
-      { href: "/docs", label: "Overview" },
-      { href: "/docs/getting-started/installation", label: "Installation" },
-      { href: "/docs/getting-started/deploying", label: "Deploying" }
-      ]) }}
-
-      {{ docsSidebar(page.path,'Essentials',[
-      { href: "/docs/assets", label: "Working with Assets" },
-      { href: "/docs/essentials/collections", label: "Collections" },
-      { href: "/docs/essentials/components", label: "Components" },
-      { href: "/docs/essentials/configuration", label: "Configuration" },
-      { href: "/docs/essentials/extending", label: "Extending" },
-      { href: "/docs/essentials/file-exclusion", label: "File Exclusion" },
-      { href: "/docs/essentials/partials", label: "Partials" },
-      { href: "/docs/assets/photo-compression", label: "Photo Compression" },
-      { href: "/docs/essentials/template-engines", label: "Template Engines" }
-      ]) }}
-
-      {{ docsSidebar(page.path,'CLI Reference',[
-      { href: "/docs/cli", label: "Overview" },
-      { href: "/docs/cli/commands", label: "All Commands" },
-      { href: "/docs/cli/make-commands", label: "Make Commands" }
-      ]) }}
+      {% for group in collections.docsNav %}
+      {{ docsSidebar(page.path, group.title, group.links) }}
+      {% endfor %}
     </div>
   </div>
 

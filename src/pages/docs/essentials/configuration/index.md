@@ -14,11 +14,23 @@ The `campsite.config.js` file lives at the root of your project and exports a co
 ```javascript
 export default {
   siteName: "My Campsite",
-  srcDir: "src",
-  outDir: "public",
+  siteUrl: "https://example.com", // your real domain
+  srcDir: "src",       // pages, layouts, partials, collections
+  staticDir: "static", // static assets, copied as-is
+  outDir: "public",    // build output (generated; deploy this folder)
   // ... more options
 };
 ```
+
+### Folder convention
+
+| Folder | Holds | Edit it? |
+| --- | --- | --- |
+| `src/` | Pages, layouts, partials, collections | Yes |
+| `static/` | Static assets copied as-is to the site root (images, fonts, scripts, compiled CSS) | Yes |
+| `public/` | The generated site | No: it's emptied and rebuilt on every build. Deploy this folder. |
+
+These three folders must not overlap. If `outDir` is the same as `staticDir`, is the project root, or contains `srcDir`, the build stops with an error instead of deleting your files.
 
 ---
 
@@ -39,6 +51,21 @@ siteName: "My Awesome Site"
 ```njk
 <title>{{ title }} | {{ site.name }}</title>
 ```
+
+---
+
+### `siteUrl`
+
+**Type:** `string`  
+**Default:** `"https://example.com"`
+
+Your site's full URL, without a trailing slash. Used for the generated `sitemap.xml` and `robots.txt`, and available in templates as `site.config.siteUrl`.
+
+```javascript
+siteUrl: "https://www.mysite.com"
+```
+
+Production builds and `camper check` warn while `siteUrl` is still the `example.com` placeholder.
 
 ---
 
@@ -68,37 +95,30 @@ source/
 **Type:** `string`  
 **Default:** `"public"`
 
-The output directory for built files (where the static site is generated).
+The output directory for built files: the generated site you deploy. It's emptied at the start of every build, so never put source files here.
 
 ```javascript
-outDir: "build"
+outDir: "public"
 ```
 
-**Common values:**
-- `"public"` - Default, common for web hosting
-- `"dist"` - Distribution
-- `"build"` - Build output
-- `"campfire"` - Custom (used by some Campsite sites)
+We recommend keeping the default `"public"`. It's what new projects use, what hosts like Netlify, Vercel and Cloudflare Pages expect you to configure, and what Laravel Valet/Herd serve.
 
 ---
 
 ### `staticDir`
 
 **Type:** `string`  
-**Default:** `"static"` (auto-derives to avoid collision with `outDir`)
+**Default:** `"static"`
 
-The source directory for static assets (CSS, images, fonts, etc.) that get copied to `outDir` during build. Separate from your page source.
+Static assets (CSS, images, fonts, scripts, downloads) that are copied as-is into the root of `outDir` on every build: `static/images/logo.svg` becomes `/images/logo.svg`.
 
 ```javascript
-staticDir: "assets"
+staticDir: "static"
 ```
 
-**Auto-derivation logic:**
-- If `outDir` is `"public"`, defaults to `"static"`
-- If `outDir` is `"static"`, defaults to `"public"`
-- Otherwise stays `"static"`
+If you compile CSS (for example with Tailwind), write the compiled file into `static/` (such as `static/style.css`) and let the build copy it into `public/`.
 
-This prevents accidentally copying your build output into itself.
+> **Legacy projects:** if an older project sets `outDir: "static"` without a `staticDir`, CampsiteJS reads static assets from `public/` instead.
 
 ---
 
@@ -267,7 +287,8 @@ compressionSettings: {
   quality: 80,
   formats: ['.webp', '.avif'],
   inputFormats: ['.jpg', '.jpeg', '.png'],
-  preserveOriginal: true
+  preserveOriginal: true,
+  pictureElements: true
 }
 ```
 
@@ -320,6 +341,17 @@ Keep original images alongside compressed versions.
 ```javascript
 preserveOriginal: true   // Keep originals
 preserveOriginal: false  // Replace with compressed
+```
+
+#### `pictureElements`
+
+**Type:** `boolean`  
+**Default:** `true`
+
+Wrap local `<img>` tags in `<picture>` elements with `<source>` entries for the generated formats, so browsers actually download the smaller files. Production builds only. See [Photo Compression](/docs/assets/photo-compression#automatic-picture-tags).
+
+```javascript
+pictureElements: false  // Leave <img> tags untouched
 ```
 
 ---
@@ -695,9 +727,13 @@ camper check
 ```
 
 This validates:
-- Config file exists
+- Config file exists and loads without errors
+- `outDir`, `staticDir` and `srcDir` don't overlap
+- `siteUrl` isn't still the placeholder
 - Required directories exist
 - Dependencies are installed
+
+`camper check` exits with code `1` if it finds problems, so you can use it in CI or have an AI agent run it after making changes.
 
 ### Test Your Build
 

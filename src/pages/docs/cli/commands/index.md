@@ -57,6 +57,7 @@ camper init
 - `.gitignore` - Git ignore rules (ignores `public/`)
 - Sample page (`src/pages/index.md`) and basic layout (`src/layouts/base.njk`)
 - Basic CSS in `static/style.css`
+- `AGENTS.md` - Guide for AI coding agents (commands, folders, rules), plus a `CLAUDE.md` that imports it
 
 **Features:**
 - Detects if already initialized and warns you
@@ -122,22 +123,30 @@ Creates an optimized production build. Outputs to your configured `outDir` (defa
 camper build
 ```
 
-**Production optimizations:**
-- Minified HTML (if `minifyHTML: true`)
-- Minified CSS (if `minifyCSS: true`)
-- Cache-busted assets (if `cacheBustAssets: true`)
-- Optimized file structure
-- Static file copying
+**What it does:**
+- Validates your config, and stops before touching any files if `outDir` overlaps `staticDir` or `srcDir`
+- Empties `outDir`, copies `static/` into it and renders every page in `src/pages/`
+- Compresses images and wraps `<img>` tags in `<picture>` (if `compressPhotos: true`)
+- Minifies HTML and CSS (if `minifyHTML` / `minifyCSS` are `true`)
+- Cache-busts CSS and JS file names (if `cacheBustAssets: true`)
+- Generates `sitemap.xml` and `robots.txt` unless you provide your own in `static/`
+
+**Exit codes:** `0` on success, `1` if the build fails (invalid config, template error, layout loop). Warnings, such as a placeholder `siteUrl`, are printed but don't fail the build.
 
 **Example output:**
 ```
-🏕️ Building your Campsite...
-📝 Processing pages... (23 pages)
-🎨 Processing layouts... (5 layouts)
-🧩 Processing partials... (8 partials)
-📦 Processing collections... (3 collections)
-✅ Build complete! Output: ./public/
-🌲 Ready to deploy!
+⚠️  siteUrl is "https://example.com". Set siteUrl in campsite.config.js to your real domain so sitemap.xml and robots.txt link to the right place.
+🖼️  Processing images...
+  images/hero.jpg → webp, avif
+✓ Generated 2 image(s)
+✓ Wrapped 1 image(s) in <picture> elements
+CSS minified
+HTML minified
+Cache-busting assets...
+  style.css → style-26aae5b841.css
+✓ Cache-busted 1 asset(s)
+✓ Generated sitemap.xml
+Built 12 page(s) → public
 ```
 
 ---
@@ -215,24 +224,42 @@ camper check
 ```
 
 **Checks performed:**
-- `campsite.config.js` exists and is valid
-- Required directories exist (`src/pages`, `src/layouts`)
-- Pages directory has content
-- Layouts directory has templates
-- `package.json` exists
-- Dependencies are installed
+- `campsite.config.js` exists and loads without errors
+- `outDir`, `staticDir` and `srcDir` don't overlap
+- `siteUrl` isn't still the `example.com` placeholder (warning)
+- `src/pages/` exists and has content
+- Layouts and static directories
+- `basecampjs` is listed in `package.json`
+- `AGENTS.md` exists (tip)
+
+**Exit codes:** `0` when everything looks good, `1` if any problem is found. Use it in CI, or have an AI agent run it after making changes.
 
 **Example output:**
 ```
-🏕️ Checking Campsite project...
+🔍 Checking Campsite project...
+
 ✅ campsite.config.js found
-✅ src/pages/ directory exists (23 pages)
-✅ src/layouts/ directory exists (5 layouts)
-✅ package.json found
-⚠️  Tip: Add src/partials/ for reusable components
-✅ Project structure looks good!
-🌲 Happy camping!
+✅ Source directory exists: src
+✅ Found 12 page(s) in src/pages
+✅ Found 3 layout(s) in src/layouts
+✅ Static directory exists: static
+✅ basecampjs dependency found
+
+🎉 Everything looks good! Ready to build.
 ```
+
+---
+
+### `camper agents`
+
+Writes `AGENTS.md` (and a `CLAUDE.md` that imports it) for AI coding agents. Use it to add the guide to projects created before it existed.
+
+```bash
+camper agents          # add AGENTS.md / CLAUDE.md if missing
+camper agents --force  # regenerate AGENTS.md (CLAUDE.md is left alone)
+```
+
+The guide is tailored to your project's package manager and whether it uses Tailwind CSS. Existing files are kept unless you pass `--force`. See [Using AI Agents](/docs/ai-agents).
 
 ---
 

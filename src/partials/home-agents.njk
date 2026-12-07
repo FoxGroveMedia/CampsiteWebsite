@@ -1,0 +1,60 @@
+<section class="max-w-7xl mx-auto px-6 py-20 border-t border-white/5" aria-labelledby="agents-heading">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+    <div>
+      <p class="text-xs font-semibold text-[#EA4B71] uppercase tracking-widest mb-4 reveal">Built for AI agents</p>
+      <h2 id="agents-heading" class="text-4xl font-bold mb-4 text-white tracking-tight reveal reveal-d1">Your coding agent already knows the trail.</h2>
+      <p class="text-zinc-400 mb-8 leading-relaxed reveal reveal-d2">Claude Code, Codex, Cursor and Copilot can create, change and verify a CampsiteJS site without guessing. Every project explains itself, nothing waits for input, and every failure tells the agent what to fix.</p>
+
+      <ul class="space-y-4">
+        <li class="flex items-start gap-3 reveal reveal-d1">
+          <span class="w-5 h-5 bg-emerald-500/10 text-emerald-400 rounded-full flex items-center justify-center text-xs mt-0.5 flex-shrink-0" aria-hidden="true">✓</span>
+          <div>
+            <p class="text-white font-medium text-sm">AGENTS.md in every project</p>
+            <p class="text-xs text-zinc-400 mt-0.5">Commands, folders and rules, tailored to your package manager. Read automatically by most agents.</p>
+          </div>
+        </li>
+        <li class="flex items-start gap-3 reveal reveal-d2">
+          <span class="w-5 h-5 bg-emerald-500/10 text-emerald-400 rounded-full flex items-center justify-center text-xs mt-0.5 flex-shrink-0" aria-hidden="true">✓</span>
+          <div>
+            <p class="text-white font-medium text-sm">One command, zero prompts</p>
+            <p class="text-xs text-zinc-400 mt-0.5"><code>--yes</code> and <code>--json</code> flags, and prompts skip themselves in non-interactive shells.</p>
+          </div>
+        </li>
+        <li class="flex items-start gap-3 reveal reveal-d3">
+          <span class="w-5 h-5 bg-emerald-500/10 text-emerald-400 rounded-full flex items-center justify-center text-xs mt-0.5 flex-shrink-0" aria-hidden="true">✓</span>
+          <div>
+            <p class="text-white font-medium text-sm">Exit codes that mean something</p>
+            <p class="text-xs text-zinc-400 mt-0.5"><code>build</code> and <code>check</code> exit 1 with a plain-language fix, and the build refuses configs that would delete your files.</p>
+          </div>
+        </li>
+        <li class="flex items-start gap-3 reveal reveal-d3">
+          <span class="w-5 h-5 bg-emerald-500/10 text-emerald-400 rounded-full flex items-center justify-center text-xs mt-0.5 flex-shrink-0" aria-hidden="true">✓</span>
+          <div>
+            <p class="text-white font-medium text-sm">Docs for LLMs</p>
+            <p class="text-xs text-zinc-400 mt-0.5">The whole documentation at <a href="/llms-full.txt" class="text-[#EA4B71] hover:text-white">/llms-full.txt</a>, plus a <a href="/llms.txt" class="text-[#EA4B71] hover:text-white">llms.txt</a> index.</p>
+          </div>
+        </li>
+      </ul>
+
+      <a href="/docs/ai-agents" class="inline-flex items-center gap-2 mt-8 text-sm font-semibold text-white hover:text-[#EA4B71] transition-colors reveal reveal-d3">Read the AI agents guide <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="bg-[#0E0B16] border border-white/5 rounded-2xl overflow-hidden shadow-2xl reveal reveal-d2">
+      <div class="flex items-center gap-2 px-4 py-3 border-b border-white/5">
+        <span class="w-3 h-3 bg-red-500/70 rounded-full" aria-hidden="true"></span>
+        <span class="w-3 h-3 bg-yellow-500/70 rounded-full" aria-hidden="true"></span>
+        <span class="w-3 h-3 bg-green-500/70 rounded-full" aria-hidden="true"></span>
+        <span class="text-xs text-zinc-400 font-mono ml-2">prompt for your agent</span>
+      </div>
+      <pre class="p-6 font-mono text-sm text-zinc-300 whitespace-pre-wrap leading-relaxed"><span class="text-zinc-500"># Paste into Claude Code, Codex or Cursor</span>
+Create a CampsiteJS site by running:
+  <span class="text-[#FF6C37]">npx create-campsitejs@latest my-site --yes</span>
+Then read <span class="text-white">my-site/AGENTS.md</span> and follow it.
+Build a homepage and an About page for my bakery.
+After each change, run <span class="text-white">npm run build</span> and fix
+anything until it exits 0.</pre>
+    </div>
+
+  </div>
+</section>

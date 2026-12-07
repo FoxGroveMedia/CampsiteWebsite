@@ -12,11 +12,19 @@ The marketing and documentation website for **CampsiteJS**, a static site genera
 npm run dev          # Run CSS watcher + dev server in parallel
 npm run dev:css      # Tailwind CSS watcher only
 npm run dev:site     # CampsiteJS dev server only
-npm run build        # Build CSS then generate static site
-npm run serve        # Serve the built site from campfire/
+npm run build        # Tailwind → static/style.css, camper build → public/, then LLM docs
+npm run serve        # Serve the built site from public/
 ```
 
-Build output goes to `campfire/`. CSS is compiled from `src/styles/tailwind.css` → `public/style.css`.
+Folders follow the CampsiteJS convention:
+
+| Folder | Holds |
+|---|---|
+| `src/` | Pages, layouts, partials, collections |
+| `static/` | Static assets copied as-is to the site root: `_headers` (Cloudflare security headers), `logos/`, and `style.css` (compiled by Tailwind; generated, git-ignored) |
+| `public/` | Build output. Generated and git-ignored; never edit. Deploy this folder. |
+
+`npm run build` runs `prebuild` (Tailwind) → `build` (`camper build`) → `postbuild` (`scripts/build-llms.mjs`, which writes `public/llms.txt`, `public/llms-full.txt` and a Markdown copy of every docs page).
 
 ## Architecture
 
@@ -42,7 +50,7 @@ Contains alternate page variants (`variants/index.njk`). These are separate from
 
 - Markdown pages use YAML frontmatter — `title`, `subtitle`, `description`, `layout` are the standard keys; `layout: docs.njk` switches a page into the docs shell.
 - `page.*` is the current page's frontmatter. `site.*` comes from `src/collections/site.json`. `collections.navbar` drives the header nav.
-- The docs sidebar navigation in `docs.njk` is **hardcoded** — adding a new docs page requires manually adding it to the sidebar lists in `src/layouts/docs.njk` (appears twice: mobile drawer and desktop sidebar).
+- The docs sidebar is driven by `src/collections/docsNav.json`, used for both the mobile drawer and the desktop sidebar. To add a docs page, create `src/pages/docs/<section>/<page>/index.md` and add one entry to `docsNav.json`. The same file sets the page order in `llms.txt` and `llms-full.txt`, so give every docs page a `description` in its front matter.
 
 ### Styling
 

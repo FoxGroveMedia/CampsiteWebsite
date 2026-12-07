@@ -2,7 +2,7 @@
 title: Installation
 subtitle: Getting Started
 layout: docs.njk
-<!-- description: Welcome to the CampsiteJS documentation! -->
+description: Install CampsiteJS and create your first static site, interactively or with a single command.
 ---
 
 > This guide will walk you through the installation process and help you set up your first CampsiteJS static site. We'll cover the prerequisites, installation steps, and how to create your first site.
@@ -20,11 +20,52 @@ The easiest way to create a new CampsiteJS project:
 ```bash
 npm create campsitejs@latest my-site
 cd my-site
-npm install
-camper dev
+npm run dev
 ```
 
-This uses `create-campsitejs` to scaffold a new project with `campsite.config.js`, folders, and starter files.
+This uses `create-campsitejs` to scaffold a new project with `campsite.config.js`, folders and starter files, then installs dependencies. Your site is running at http://localhost:4173.
+
+### Without prompts (CI, scripts and AI agents)
+
+Pass `--yes` to accept the defaults, plus any flags you want to change. With `npm create`, put flags after `--`:
+
+```bash
+npm create campsitejs@latest my-site -- --yes
+npx create-campsitejs@latest my-site --yes --no-tailwind --js alpine --pm pnpm
+```
+
+Prompts are also skipped automatically when no one can answer them, such as in CI or a non-interactive shell. Add `--json` to get a machine-readable summary (project folder, commands and next steps) on stdout.
+
+| Flag | Default | Description |
+| --- | --- | --- |
+| `--yes`, `-y` | | Use defaults for anything not passed; never prompt |
+| `--engines <list>` | `nunjucks` | Template engines: `nunjucks`, `liquid`, `mustache` (comma-separated) |
+| `--js <name>` | `none` | JS framework: `none`, `alpine` or `vue` |
+| `--tailwind` / `--no-tailwind` | on | Install Tailwind CSS |
+| `--images <list>` | `webp,avif` | Photo compression formats, or `none` |
+| `--minify` / `--no-minify` | on | Minify CSS and HTML |
+| `--cache-bust` / `--no-cache-bust` | on | Add content hashes to CSS/JS file names |
+| `--frontmatter` / `--no-frontmatter` | on | Front matter in pages |
+| `--pm <name>` | detected | `npm`, `pnpm`, `yarn` or `bun`. Defaults to the one you ran the command with |
+| `--install` / `--no-install` | on | Install dependencies |
+| `--force` | | Allow creating the project in a non-empty folder |
+| `--json` | | Print a JSON summary on stdout (logs go to stderr) |
+
+Invalid flags and non-empty folders exit with code `1` and a clear message, instead of waiting for input.
+
+### What you get
+
+```
+my-site/
+  src/              pages, layouts, partials, collections
+  static/           static assets, copied as-is to the site root
+  public/           build output (generated; deploy this folder)
+  campsite.config.js
+  AGENTS.md         guide for AI coding agents
+  CLAUDE.md         points Claude Code at AGENTS.md
+```
+
+`AGENTS.md` tells AI coding agents (Claude Code, Codex, Cursor, Copilot and others) your project's commands, folders and rules. See [Using AI Agents](/docs/ai-agents).
 
 ### Alternative: Global CLI
 

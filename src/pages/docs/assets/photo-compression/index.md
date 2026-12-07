@@ -2,16 +2,19 @@
 title: Photo Compression
 subtitle: Assets
 layout: docs.njk
-description: Automatic image optimization in CampsiteJS - convert JPG/PNG to modern WebP and AVIF formats with configurable quality settings.
+description: Automatic image optimization in CampsiteJS - convert JPG/PNG to modern WebP and AVIF formats and serve them with automatic picture tags.
 ---
 
-> CampsiteJS includes built-in photo compression that automatically converts your images to modern, optimized formats during the build process. This feature dramatically reduces file sizes while maintaining visual quality, resulting in faster page loads and better user experience.
+> CampsiteJS includes built-in photo compression that converts your images to modern, optimized formats during the build, then rewrites your HTML so browsers actually use them. You write plain `<img>` tags; visitors get smaller files and faster pages.
 
 ## Overview
 
-When enabled, CampsiteJS automatically compresses and converts your images to modern formats (**WebP** and **AVIF**) during the build using the [Sharp](https://sharp.pixelplumbing.com/) library.
+When enabled, production builds:
 
-This can significantly reduce file sizes (often 30–70%) while preserving visual quality, leading to faster page loads.
+1. Convert the JPEG and PNG files from your `static/` folder to **WebP** and/or **AVIF** using [Sharp](https://sharp.pixelplumbing.com/). This often cuts file sizes by 30–70% while keeping visual quality.
+2. Wrap each local `<img>` in a `<picture>` element that offers those smaller versions, keeping your original as the fallback.
+
+Development builds (`camper dev`) skip both steps so rebuilds stay fast.
 
 ## Configuration
 
@@ -24,23 +27,63 @@ export default {
     quality: 80,
     formats: ['.webp', '.avif'],
     inputFormats: ['.jpg', '.jpeg', '.png'],
-    preserveOriginal: true
+    preserveOriginal: true,
+    pictureElements: true
   }
 };
 ```
 
 ### Key Options
 
-| Option              | Default     | Description |
-|---------------------|-------------|-----------|
-| `compressPhotos`    | `false`     | Enable the feature |
-| `quality`           | `80`        | Quality level (0–100). 80 is a good default |
-| `formats`           | `['.webp']` | Output formats (`'.webp'`, `'.avif'`) |
-| `preserveOriginal`  | `true`      | Keep the original file alongside optimized versions |
+| Option             | Default                      | Description |
+|--------------------|------------------------------|-------------|
+| `compressPhotos`   | `false`                      | Enable the feature |
+| `quality`          | `80`                         | Quality level (0–100). 80 is a good default |
+| `formats`          | `['.webp']`                  | Output formats (`'.webp'`, `'.avif'`) |
+| `inputFormats`     | `['.jpg', '.jpeg', '.png']`  | Which source images to convert |
+| `preserveOriginal` | `true`                       | Keep the original file alongside optimized versions |
+| `pictureElements`  | `true`                       | Wrap `<img>` tags in `<picture>` so the optimized versions are served |
+
+## Automatic picture tags
+
+Write images the simple way:
+
+```html
+<img src="/images/hero.jpg" alt="Our campsite at sunrise" loading="lazy">
+```
+
+After `camper build`, the page contains:
+
+```html
+<picture>
+  <source type="image/avif" srcset="/images/hero.avif">
+  <source type="image/webp" srcset="/images/hero.webp">
+  <img src="/images/hero.jpg" alt="Our campsite at sunrise" loading="lazy">
+</picture>
+```
+
+Browsers pick the first format they support (AVIF, then WebP) and older browsers fall back to the original. All your `<img>` attributes (`alt`, `class`, `loading`, `width`, `height`) stay on the `<img>`.
+
+An image is only wrapped when an optimized version actually exists next to it. CampsiteJS leaves these alone:
+
+- Remote images (`https://…`, `//cdn…`) and `data:` URLs
+- Images already inside a `<picture>` element
+- Images with their own `srcset`
+- Any image with a `data-no-picture` attribute
+
+```html
+<img src="/images/logo.png" alt="Logo" data-no-picture>
+```
+
+To turn wrapping off entirely, set `pictureElements: false`. The optimized files are still generated, and you can reference them yourself.
+
+> **Styling tip:** `<picture>` is an inline element, so most layouts are unaffected. If you have CSS that targets direct children, like `.card > img`, change it to `.card img`.
+
+> **Background images** in CSS aren't rewritten. Reference the `.webp` file directly, or use `image-set()`.
 
 ## Recommended Setup
 
-For most sites, this configuration gives excellent results:
+For most sites:
 
 ```javascript
 export default {
@@ -53,90 +96,43 @@ export default {
 };
 ```
 
-This produces both WebP and AVIF versions while keeping the originals as fallbacks.
-
-## Build Output
-
-When enabled, `camper build` will automatically process images in your output directory and generate optimized versions.
-
-## Using Optimized Images
-
-The best way to serve the compressed versions is with the `<picture>` element:
-
-```html
-<picture>
-  <source srcset="/images/hero.avif" type="image/avif">
-  <source srcset="/images/hero.webp" type="image/webp">
-  <img src="/images/hero.jpg" alt="Hero image">
-</picture>
-```
-
-This lets modern browsers use the smaller AVIF or WebP versions, while older browsers fall back to the original JPEG/PNG.
-
-For responsive images, you can combine it with `srcset` and `sizes` as usual.
+This produces both WebP and AVIF versions, keeps the originals as fallbacks, and serves the best format automatically.
 
 ## Format Recommendations
 
-For most projects, enable both formats:
-
-```javascript
-formats: ['.webp', '.avif']
-```
-
-- **WebP** — Excellent support and good compression. Great default choice.
-- **AVIF** — Even smaller files, but slightly less browser support.
+- **WebP**: excellent browser support and good compression. A great default.
+- **AVIF**: even smaller files, with slightly less browser support. Offered first when both are enabled.
 
 ## Quality & Performance Tips
 
-- `quality: 80` works well for most websites.
-- Use higher quality (90+) for photography sites.
-- Resize large images before adding them to your project (e.g. hero images at ~1920px wide).
-- Use the `excludeFiles` option if you want to skip compressing specific images (logos, icons, etc.).
-- Add `loading="lazy"` to images for additional performance gains.
+- `quality: 80` works well for most websites. Use 90+ for photography sites.
+- Resize large images before adding them to your project (for example, hero images at about 1920px wide).
+- Keep `preserveOriginal: true` so older browsers always have a fallback.
+- Add `loading="lazy"` to images below the fold.
+- Use [`excludeFiles`](/docs/essentials/file-exclusion) to keep source files you don't want published out of the build entirely.
 
-### Compression Not Working
+## Troubleshooting
 
-**Check your config:**
-```javascript
-compressPhotos: true,  // Must be true
-```
+### Compression not running
 
-**Verify Sharp installation:**
-```bash
-npm install sharp --save-dev
-```
+- Check `compressPhotos: true` in your config.
+- Compression only runs in `camper build` and `camper preview`, not `camper dev`.
+- Verify Sharp is installed: `npm install sharp --save-dev`.
 
-### Images Not Appearing
+### Images not being wrapped in `<picture>`
 
-- Ensure images are in `public/` directory
-- Check file extensions match `inputFormats`
-- Verify build completed without errors
+- Check the `src` points to a local file in one of your `inputFormats` (`.jpg`, `.jpeg`, `.png`).
+- Make sure the image file is in `static/` so it's copied and converted.
+- Check the `<img>` doesn't already have a `srcset` or `data-no-picture`.
+- Check `pictureElements` isn't set to `false`.
 
-### Large File Sizes
+### Large file sizes
 
-- Lower the `quality` setting (try 70-75)
-- Use both `.webp` and `.avif` formats
-- Pre-resize images before adding to project
+- Lower the `quality` setting (try 70–75).
+- Enable both `.webp` and `.avif`.
+- Pre-resize images before adding them to your project.
 
-## Examples
-
-### Photo Gallery
-
-```html
-<div class="gallery">
-  <picture>
-    <source srcset="/images/gallery/photo1.webp" type="image/webp">
-    <img src="/images/gallery/photo1.jpg" alt="Photo 1" loading="lazy">
-  </picture>
-  
-  <picture>
-    <source srcset="/images/gallery/photo2.webp" type="image/webp">
-    <img src="/images/gallery/photo2.jpg" alt="Photo 2" loading="lazy">
-  </picture>
-</div>
-```
-
-### Blog Post with Featured Image
+## Example: Blog Post with Featured Image
 
 ```njk
 ---
@@ -145,25 +141,13 @@ featuredImage: /images/blog/post-hero.jpg
 ---
 
 <article>
-  <picture>
-    <source srcset="{{ featuredImage | replace('.jpg', '.avif') }}" type="image/avif">
-    <source srcset="{{ featuredImage | replace('.jpg', '.webp') }}" type="image/webp">
-    <img src="{{ featuredImage }}" alt="{{ title }}" class="featured-image">
-  </picture>
-  
-  <h1>{{ title }}</h1>
+  <img src="{{ page.featuredImage }}" alt="{{ page.title }}" class="featured-image">
+  <h1>{{ page.title }}</h1>
   {{ content | safe }}
 </article>
 ```
 
-## Best Practices
-
-## Best Practices
-
-- Always use the `<picture>` element when serving multiple formats.
-- Start with `quality: 80` and `formats: ['.webp', '.avif']`.
-- Keep `preserveOriginal: true` while developing so you can compare results.
-- Resize images appropriately before adding them to your project.
+The production build serves AVIF/WebP versions of the featured image automatically.
 
 ## Additional Resources
 

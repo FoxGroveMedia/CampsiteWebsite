@@ -1,6 +1,9 @@
 export default {
-  srcDir: "src",
-  outDir: "public",
+  siteName: "CampsiteJS",
+  siteUrl: "https://campsitejs.dev",
+  srcDir: "src",       // pages, layouts, partials, collections
+  staticDir: "static", // static assets, copied as-is (style.css is compiled here by Tailwind)
+  outDir: "public",    // build output (generated; deploy this folder)
   templateEngine: "nunjucks",
   minifyCSS: false,
   minifyHTML: false,

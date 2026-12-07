@@ -4,12 +4,13 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "build:css": "npx tailwindcss -i ./src/styles/tailwind.css -o ./public/style.css --minify",
-    "dev:css": "npx tailwindcss -i ./src/styles/tailwind.css -o ./public/style.css --watch",
+    "build:css": "tailwindcss -i ./src/styles/tailwind.css -o ./static/style.css --minify",
+    "dev:css": "tailwindcss -i ./src/styles/tailwind.css -o ./static/style.css --watch",
     "dev:site": "camper dev",
     "dev": "npm-run-all -p dev:css dev:site",
+    "prebuild": "npm run build:css",
     "build": "camper build",
-    "postbuild": "npm run build:css && cp _headers public/_headers && cp -r src/logos public/logos",
+    "postbuild": "node scripts/build-llms.mjs",
     "serve": "camper serve"
   },
   "dependencies": {
