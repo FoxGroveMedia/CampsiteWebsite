@@ -15,8 +15,8 @@
   },
   "dependencies": {
     "@tailwindcss/cli": "^4.1.18",
-    "basecampjs": "^0.0.25",
-    "create-campsitejs": "^0.0.22",
+    "basecampjs": "^0.0.26",
+    "create-campsitejs": "^0.0.23",
     "install": "^0.13.0",
     "liquidjs": "^10.12.0",
     "markdown-it": "^14.1.0",
