@@ -62,9 +62,6 @@ Commands are organized into logical groups for easy discovery:
 - `camper make:partial` - Create partials
 - `camper make:collection` - Create data collections
 
-#### Template Commands
-- `camper add:template [name]` - Install a starter template (single-page, basic-site, blog, docs) into existing project. Use `--force` to overwrite. In non-interactive shells, pass the template name; conflicting files are kept unless you add `--force`.
-
 <a id="quick-examples"></a>
 
 ### Quick Examples
